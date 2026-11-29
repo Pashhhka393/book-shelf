@@ -1,5 +1,27 @@
-import { Search } from "lucide-react";
+import { BookOpen, Search } from "lucide-react";
 import { useState } from "react";
+
+const mockBooks = [
+  { id: "1", title: "Чистый код", authors: ["Роберт Мартин"], year: 2008 },
+  {
+    id: "2",
+    title: "JavaScript. Подробное руководство",
+    authors: ["Дэвид Флэнаган"],
+    year: 2020,
+  },
+  {
+    id: "3",
+    title: "Programming TypeScript",
+    authors: ["Борис Черный"],
+    year: 2019,
+  },
+  {
+    id: "4",
+    title: "React в действии",
+    authors: ["Марк Тиленс Томас"],
+    year: 2019,
+  },
+];
 
 export const SearchPage = () => {
   const [query, setQuery] = useState<string>("");
@@ -18,11 +40,30 @@ export const SearchPage = () => {
         />
       </div>
 
-      <p className="mt-6 text-stone-500">
-        {query.trim()
-          ? "Здесь появятся результаты поиска."
-          : "Начните с названия книги или имени автора."}
-      </p>
+      {query.trim() ? (
+        <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+          {mockBooks.map((book) => (
+            <li key={book.id}>
+              <article>
+                <div className="flex aspect-[2/3] items-center justify-center rounded-xl bg-stone-200 text-stone-400">
+                  <BookOpen className="size-8" />
+                </div>
+                <h2 className="mt-3 line-clamp-2 font-medium text-stone-900">
+                  {book.title}
+                </h2>
+                <p className="mt-1 line-clamp-1 text-sm text-stone-600">
+                  {book.authors.join(", ")}
+                </p>
+                <p className="text-sm text-stone-500">{book.year}</p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-6 text-stone-500">
+          Начните с названия книги или имени автора.
+        </p>
+      )}
     </section>
   );
 };
