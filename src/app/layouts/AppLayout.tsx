@@ -7,7 +7,7 @@ export const AppLayout = () => {
       <div>
         <Header />
       </div>
-      <div>
+      <div className="mx-auto mt-6 w-full max-w-6xl px-4">
         <Outlet />
       </div>
     </div>
