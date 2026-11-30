@@ -1,30 +1,10 @@
 import { BookOpen, Search } from "lucide-react";
 import { useState } from "react";
-
-const mockBooks = [
-  { id: "1", title: "Чистый код", authors: ["Роберт Мартин"], year: 2008 },
-  {
-    id: "2",
-    title: "JavaScript. Подробное руководство",
-    authors: ["Дэвид Флэнаган"],
-    year: 2020,
-  },
-  {
-    id: "3",
-    title: "Programming TypeScript",
-    authors: ["Борис Черный"],
-    year: 2019,
-  },
-  {
-    id: "4",
-    title: "React в действии",
-    authors: ["Марк Тиленс Томас"],
-    year: 2019,
-  },
-];
+import { useBookSearch } from "../../../features/book-search/model/useBookSearch";
 
 export const SearchPage = () => {
   const [query, setQuery] = useState<string>("");
+  const { data, isError, isPending, refetch } = useBookSearch(query);
 
   return (
     <section>
@@ -40,29 +20,60 @@ export const SearchPage = () => {
         />
       </div>
 
-      {query.trim() ? (
-        <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {mockBooks.map((book) => (
-            <li key={book.id}>
-              <article>
-                <div className="flex aspect-2/3 items-center justify-center rounded-xl bg-stone-200 text-stone-400">
-                  <BookOpen className="size-8" />
+      {!query.trim() ? (
+        <p className="mt-6 text-stone-500">
+          Начните с названия книги или имени автора.
+        </p>
+      ) : isPending ? (
+        <p className="mt-6 text-stone-500">Ищем книги…</p>
+      ) : isError ? (
+        <div className="mt-6">
+          <p className="text-stone-600">Не удалось загрузить книги.</p>
+          <button
+            type="button"
+            onClick={() => refetch()}
+            className="mt-2 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white transition hover:bg-emerald-700"
+          >
+            Повторить
+          </button>
+        </div>
+      ) : data && data.items.length === 0 ? (
+        <p className="mt-6 text-stone-500">
+          Ничего не найдено. Попробуйте другой запрос.
+        </p>
+      ) : (
+        <ul className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+          {data?.items.map((book) => (
+            <li key={book.key}>
+              <article className="group">
+                <div className="aspect-2/3 overflow-hidden rounded-xl bg-stone-200 text-stone-400">
+                  {book.cover_i ? (
+                    <img
+                      src={`https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`}
+                      alt={`Обложка «${book.title}»`}
+                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center">
+                      <BookOpen className="size-8" />
+                    </div>
+                  )}
                 </div>
+
                 <h2 className="mt-3 line-clamp-2 font-medium text-stone-900">
                   {book.title}
                 </h2>
                 <p className="mt-1 line-clamp-1 text-sm text-stone-600">
-                  {book.authors.join(", ")}
+                  {book.author_name?.join(", ") ?? "Автор неизвестен"}
                 </p>
-                <p className="text-sm text-stone-500">{book.year}</p>
+                <p className="text-sm text-stone-500">
+                  {book.first_publish_year ?? "Год не указан"}
+                </p>
               </article>
             </li>
           ))}
         </ul>
-      ) : (
-        <p className="mt-6 text-stone-500">
-          Начните с названия книги или имени автора.
-        </p>
       )}
     </section>
   );
