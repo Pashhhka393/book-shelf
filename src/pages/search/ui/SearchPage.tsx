@@ -45,7 +45,7 @@ export const SearchPage = () => {
           {mockBooks.map((book) => (
             <li key={book.id}>
               <article>
-                <div className="flex aspect-[2/3] items-center justify-center rounded-xl bg-stone-200 text-stone-400">
+                <div className="flex aspect-2/3 items-center justify-center rounded-xl bg-stone-200 text-stone-400">
                   <BookOpen className="size-8" />
                 </div>
                 <h2 className="mt-3 line-clamp-2 font-medium text-stone-900">

@@ -1,5 +1,6 @@
 import { Library } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
+import { Garland } from "./Garland";
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `rounded-lg px-3 py-2 text-sm font-medium transition ${
@@ -11,6 +12,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 export const Header = () => {
   return (
     <header className="border-b border-stone-200 bg-white">
+      <Garland />
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
         <Link
           to="/"
