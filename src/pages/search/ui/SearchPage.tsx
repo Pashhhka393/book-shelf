@@ -4,6 +4,7 @@ import { useBookSearch } from "../../../features/book-search/model/useBookSearch
 
 export const SearchPage = () => {
   const [query, setQuery] = useState<string>("");
+  const trimmedQuery = query.trim();
   const { data, isError, isPending, refetch } = useBookSearch(query);
 
   return (
@@ -20,10 +21,12 @@ export const SearchPage = () => {
         />
       </div>
 
-      {!query.trim() ? (
+      {trimmedQuery.length === 0 ? (
         <p className="mt-6 text-stone-500">
           Начните с названия книги или имени автора.
         </p>
+      ) : trimmedQuery.length < 2 ? (
+        <p className="mt-6 text-stone-500">Введите хотя бы 2 символа.</p>
       ) : isPending ? (
         <p className="mt-6 text-stone-500">Ищем книги…</p>
       ) : isError ? (
