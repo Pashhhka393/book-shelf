@@ -5,7 +5,17 @@ import { useBookSearch } from "../../../features/book-search/model/useBookSearch
 export const SearchPage = () => {
   const [query, setQuery] = useState<string>("");
   const trimmedQuery = query.trim();
-  const { data, isError, isPending, refetch } = useBookSearch(query);
+  const {
+    data,
+    isError,
+    isPending,
+    refetch,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useBookSearch(query);
+
+  const books = data?.pages.flatMap((page) => page.items) ?? [];
 
   return (
     <section>
@@ -40,13 +50,13 @@ export const SearchPage = () => {
             Повторить
           </button>
         </div>
-      ) : data && data.items.length === 0 ? (
+      ) : data && books.length === 0 ? (
         <p className="mt-6 text-stone-500">
           Ничего не найдено. Попробуйте другой запрос.
         </p>
       ) : (
         <ul className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {data?.items.map((book) => (
+          {books.map((book) => (
             <li key={book.key}>
               <article className="group">
                 <div className="aspect-2/3 overflow-hidden rounded-xl bg-stone-200 text-stone-400">
@@ -77,6 +87,17 @@ export const SearchPage = () => {
             </li>
           ))}
         </ul>
+      )}
+
+      {hasNextPage && (
+        <button
+          type="button"
+          onClick={() => fetchNextPage()}
+          disabled={isFetchingNextPage}
+          className="mt-6 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {isFetchingNextPage ? "Загружаем…" : "Показать ещё"}
+        </button>
       )}
     </section>
   );
