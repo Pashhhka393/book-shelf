@@ -1,6 +1,7 @@
-import { BookOpen, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useState } from "react";
 import { useBookSearch } from "../../../features/book-search/model/useBookSearch";
+import BookCard from "../../../entities/book/ui/BookCard";
 
 export const SearchPage = () => {
   const [query, setQuery] = useState<string>("");
@@ -57,33 +58,8 @@ export const SearchPage = () => {
       ) : (
         <ul className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
           {books.map((book) => (
-            <li key={book.key}>
-              <article className="group">
-                <div className="aspect-2/3 overflow-hidden rounded-xl bg-stone-200 text-stone-400">
-                  {book.cover_i ? (
-                    <img
-                      src={`https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`}
-                      alt={`Обложка «${book.title}»`}
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center">
-                      <BookOpen className="size-8" />
-                    </div>
-                  )}
-                </div>
-
-                <h2 className="mt-3 line-clamp-2 font-medium text-stone-900">
-                  {book.title}
-                </h2>
-                <p className="mt-1 line-clamp-1 text-sm text-stone-600">
-                  {book.author_name?.join(", ") ?? "Автор неизвестен"}
-                </p>
-                <p className="text-sm text-stone-500">
-                  {book.first_publish_year ?? "Год не указан"}
-                </p>
-              </article>
+            <li key={book.key} className="h-full">
+              <BookCard book={book} />
             </li>
           ))}
         </ul>
