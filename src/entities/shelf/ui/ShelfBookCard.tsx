@@ -11,7 +11,7 @@ const ShelfBookCard = ({ book }: ShelfBookCardProps) => {
   const removeBook = useShelfStore((state) => state.removeBook);
 
   return (
-    <article className="group flex h-full flex-col">
+    <article className="group flex h-full flex-col pb-5">
       <div className="aspect-2/3 overflow-hidden rounded-xl bg-stone-200 text-stone-400">
         {book.coverId ? (
           <img
