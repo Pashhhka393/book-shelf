@@ -44,7 +44,7 @@ const BookCard = ({ book }: BookCardProps) => {
           type="button"
           onClick={() => addBook(book)}
           disabled={isOnShelf}
-          className="w-full rounded-lg border border-emerald-600 px-3 py-2 text-sm font-medium text-emerald-700 transition hover:bg-emerald-50 disabled:cursor-default disabled:border-stone-300 disabled:text-stone-400 disabled:hover:bg-transparent"
+          className="w-full rounded-lg border border-emerald-600 px-3 py-2 text-sm font-medium text-emerald-700 transition hover:bg-emerald-50 disabled:cursor-default disabled:border-stone-300 disabled:text-stone-400 disabled:hover:bg-transparent cursor-pointer"
         >
           {isOnShelf ? "На полке" : "На полку"}
         </button>
